@@ -86,7 +86,7 @@ public class ProyectoSoftware {
 
         for (Empleado emp : equipoTrabajo) {
             String maxTag = (emp instanceof DesarrolladorJunior) ? " (MÁX 1)" : "";
-            System.out.printf("  • [%s] %-18s (%-14s) - %4.1f€/h | Proyectos: %d%s%n",
+            System.out.printf("  - [%s] %-18s (%-14s) - %4.1f euro/h | Proyectos: %d%s%n",
                     emp.getIdEmpleado(), emp.getNombre(), emp.getTipo(), emp.getTarifaHora(), emp.getNumProyectos(), maxTag);
         }
 
@@ -100,8 +100,8 @@ public class ProyectoSoftware {
 
         double acumulado = calcularCosteTotal();
         System.out.println("\nRESUMEN FINANCIERO:");
-        System.out.printf("  • Coste Acumulado: %10.2f €%n", acumulado);
-        System.out.printf("  • Presupuesto Máx: %10.2f € (Margen restante: %.2f €)%n", presupuestoMaximo, presupuestoMaximo - acumulado);
+        System.out.printf("  - Coste Acumulado: %10.2f euros%n", acumulado);
+        System.out.printf("  - Presupuesto Máx: %10.2f euros (Margen restante: %.2f euros)%n", presupuestoMaximo, presupuestoMaximo - acumulado);
         System.out.println("================================================================================\n");
     }
 

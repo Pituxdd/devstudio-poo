@@ -34,7 +34,7 @@ public class Tarea {
         return (empleadoAsignado != null) ? empleadoAsignado.calcularCosteJornada(horasReales) : 0.0;
     }
 
-    // Getters & Setters
+    // Getters y Setters
     public String getCodigo() { return codigo; }
     public void setCodigo(String codigo) { this.codigo = codigo; }
     public String getDescripcion() { return descripcion; }

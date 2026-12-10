@@ -44,7 +44,7 @@ public class DesarrolladorJunior extends Empleado {
 
         System.out.println("--------------------------------------------------");
         System.out.println(" Ficha: [" + idEmpleado + "] " + nombre + " (" + getTipo() + ")");
-        System.out.println(" Tarifa     : " + tarifaHora + " €/h");
+        System.out.println(" Tarifa     : " + tarifaHora + " euro/h");
         System.out.println(" Tutor      : " + tutorStr);
         System.out.println(" Proyecto   : " + proyStr);
         System.out.println("--------------------------------------------------");

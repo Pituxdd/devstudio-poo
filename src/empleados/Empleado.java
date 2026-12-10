@@ -30,7 +30,7 @@ public abstract class Empleado {
     public abstract void asignarProyecto(ProyectoSoftware proyecto);
     public abstract String getTipo();
 
-    // Getters &amp; Setters
+    // Getters y Setters
     public String getIdEmpleado() { return idEmpleado; }
     public void setIdEmpleado(String idEmpleado) { this.idEmpleado = idEmpleado; }
     public String getNombre() { return nombre; }

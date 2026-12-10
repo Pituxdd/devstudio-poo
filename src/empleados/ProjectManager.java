@@ -37,7 +37,7 @@ public class ProjectManager extends Empleado {
 
     public boolean aprobarPresupuesto(ProyectoSoftware proyecto) {
         boolean ok = proyecto.calcularCosteTotal() <= proyecto.getPresupuestoMaximo();
-        System.out.printf(">> Presupuesto '%s': %s (Coste: %.2f € / Máx: %.2f €)%n",
+        System.out.printf(">> Presupuesto '%s': %s (Coste: %.2f euros / Máx: %.2f euros)%n",
                 proyecto.getNombreProyecto(), ok ? "APROBADO" : "RECHAZADO", proyecto.calcularCosteTotal(), proyecto.getPresupuestoMaximo());
         return ok;
     }
@@ -54,7 +54,7 @@ public class ProjectManager extends Empleado {
     public void mostrarFicha() {
         System.out.println("--------------------------------------------------");
         System.out.println(" Ficha: [" + idEmpleado + "] " + nombre + " (" + getTipo() + ")");
-        System.out.println(" Tarifa     : " + tarifaHora + " €/h (+ Plus gestión: " + plusGestion + " €)");
+        System.out.println(" Tarifa     : " + tarifaHora + " euro/h (+ Plus gestión: " + plusGestion + " euros)");
         System.out.println(" Liderando  : " + listaProyectosLiderados.size() + " proyectos");
         System.out.println("--------------------------------------------------");
     }

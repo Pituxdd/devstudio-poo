@@ -44,7 +44,7 @@ public class DesarrolladorSenior extends Empleado {
     public void mostrarFicha() {
         System.out.println("--------------------------------------------------");
         System.out.println(" Ficha: [" + idEmpleado + "] " + nombre + " (" + getTipo() + ")");
-        System.out.println(" Tarifa     : " + tarifaHora + " €/h (+ Plus especialidad: " + plusEspecialidad + " €/h)");
+        System.out.println(" Tarifa     : " + tarifaHora + " euro/h (+ Plus especialidad: " + plusEspecialidad + " euro/h)");
         System.out.println(" Proyectos  : " + listaProyectos.size() + " asignados");
         System.out.println("--------------------------------------------------");
     }
