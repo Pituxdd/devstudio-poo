@@ -1,0 +1,99 @@
+@startuml diagrama_inicial
+' Diagrama de diseño (ingeniería directa): UML -> código
+title DevStudio S.L. - Diagrama inicial (ingeniería directa)
+skinparam classAttributeIconSize 0
+
+abstract class Empleado {
+  # idEmpleado : String
+  # nombre : String
+  # tarifaHora : double
+  # disponible : boolean
+  + Empleado(id, nombre, tarifaHora, disponible)
+  + calcularCosteJornada(horas : int) : double
+  + {abstract} mostrarFicha() : void
+  + {abstract} puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+  + getters / setters
+}
+
+class DesarrolladorJunior {
+  - tutorAsignado : DesarrolladorSenior
+  - proyectoAsignado : ProyectoSoftware
+  + mostrarFicha() : void
+  + puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+}
+
+class DesarrolladorSenior {
+  - plusEspecialidad : double
+  - listaProyectos : ArrayList<ProyectoSoftware>
+  + calcularCosteJornada(horas : int) : double
+  + mostrarFicha() : void
+  + puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+}
+
+class ProjectManager {
+  - plusGestion : double
+  - listaProyectosLiderados : ArrayList<ProyectoSoftware>
+  + aprobarPresupuesto() : void
+  + evaluarRiesgoProyecto() : void
+  + mostrarFicha() : void
+  + puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+}
+
+enum EstadoTarea {
+  PENDIENTE
+  EN_PROCESO
+  FINALIZADA
+}
+
+class Tarea {
+  - codigo : String
+  - descripcion : String
+  - horasEstimadas : int
+  - horasReales : int
+  - estado : EstadoTarea
+  - empleadoAsignado : Empleado
+  + imputarHoras(horas : int) : void
+  + asignarEmpleado(emp : Empleado) : void
+  + calcularCosteTarea() : double
+}
+
+class ProyectoSoftware {
+  - nombreProyecto : String
+  - cliente : String
+  - presupuestoMaximo : double
+  - managerResponsable : ProjectManager
+  - equipoTrabajo : ArrayList<Empleado>
+  - listaTareas : ArrayList<Tarea>
+  + agregarEmpleado(emp : Empleado) : void
+  + agregarTarea(tarea : Tarea) : void
+  + calcularCosteTotal() : double
+  + calcularProgreso() : double
+  + generarInforme() : void
+}
+
+' Herencia
+Empleado <|-- DesarrolladorJunior
+Empleado <|-- DesarrolladorSenior
+Empleado <|-- ProjectManager
+
+' Asociaciones / agregación / composición
+ProyectoSoftware "1" -- "1" ProjectManager : lidera / supervisa
+ProyectoSoftware "1" o-- "0..*" Empleado : equipo asignado
+ProyectoSoftware "1" *-- "0..*" Tarea : compuesto
+Tarea "0..*" --> "0..1" Empleado : responsable
+DesarrolladorJunior "0..*" --> "0..1" DesarrolladorSenior : tutor
+Tarea --> EstadoTarea
+
+note right of DesarrolladorJunior
+  Solo puede estar asignado a
+  UN proyecto a la vez.
+  puedeAsignarseAProyecto() devuelve
+  false si ya tiene 1 proyecto.
+end note
+
+note bottom of DesarrolladorSenior
+  Senior y ProjectManager:
+  asignación MÚLTIPLE (1..* proyectos).
+  Senior: coste = horas * (tarifa + plus).
+end note
+@enduml

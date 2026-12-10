@@ -1,0 +1,124 @@
+@startuml diagrama_final
+' Diagrama generado a partir del código final (ingeniería inversa)
+title DevStudio S.L. - Diagrama final (ingeniería inversa)
+skinparam classAttributeIconSize 0
+
+package empleados {
+  abstract class Empleado {
+    # idEmpleado : String
+    # nombre : String
+    # tarifaHora : double
+    # disponible : boolean
+    + Empleado(idEmpleado : String, nombre : String, tarifaHora : double, disponible : boolean)
+    + calcularCosteJornada(horas : int) : double
+    + {abstract} mostrarFicha() : void
+    + {abstract} puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+    + {abstract} getNumProyectos() : int
+    + {abstract} asignarProyecto(proyecto : ProyectoSoftware) : void
+    + {abstract} getTipo() : String
+    + getters / setters
+  }
+
+  class DesarrolladorJunior {
+    - tutorAsignado : DesarrolladorSenior
+    - proyectoAsignado : ProyectoSoftware
+    + puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+    + getNumProyectos() : int
+    + asignarProyecto(proyecto : ProyectoSoftware) : void
+    + desvincularProyecto() : void
+    + getTipo() : String
+    + mostrarFicha() : void
+  }
+
+  class DesarrolladorSenior {
+    - plusEspecialidad : double
+    - listaProyectos : ArrayList<ProyectoSoftware>
+    + calcularCosteJornada(horas : int) : double
+    + puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+    + getNumProyectos() : int
+    + asignarProyecto(proyecto : ProyectoSoftware) : void
+    + getTipo() : String
+    + mostrarFicha() : void
+  }
+
+  class ProjectManager {
+    - plusGestion : double
+    - listaProyectosLiderados : ArrayList<ProyectoSoftware>
+    + puedeAsignarseAProyecto(proyectosActuales : int) : boolean
+    + getNumProyectos() : int
+    + asignarProyecto(proyecto : ProyectoSoftware) : void
+    + aprobarPresupuesto(proyecto : ProyectoSoftware) : boolean
+    + evaluarRiesgoProyecto(proyecto : ProyectoSoftware) : String
+    + getTipo() : String
+    + mostrarFicha() : void
+  }
+}
+
+package proyectos {
+  enum EstadoTarea {
+    PENDIENTE
+    EN_PROCESO
+    FINALIZADA
+  }
+
+  class Tarea {
+    - codigo : String
+    - descripcion : String
+    - horasEstimadas : int
+    - horasReales : int
+    - estado : EstadoTarea
+    - empleadoAsignado : Empleado
+    + Tarea(codigo : String, descripcion : String, horasEstimadas : int)
+    + imputarHoras(horas : int) : void
+    + asignarEmpleado(emp : Empleado) : void
+    + calcularCosteTarea() : double
+  }
+
+  class ProyectoSoftware {
+    - nombreProyecto : String
+    - cliente : String
+    - presupuestoMaximo : double
+    - managerResponsable : ProjectManager
+    - equipoTrabajo : ArrayList<Empleado>
+    - listaTareas : ArrayList<Tarea>
+    + ProyectoSoftware(nombreProyecto : String, cliente : String, presupuestoMaximo : double)
+    + agregarEmpleado(emp : Empleado) : boolean
+    + agregarTarea(tarea : Tarea) : void
+    + calcularCosteTotal() : double
+    + calcularProgreso() : double
+    + generarInforme() : void
+  }
+}
+
+package app {
+  class Main {
+    + {static} main(args : String[]) : void
+  }
+}
+
+Empleado <|-- DesarrolladorJunior
+Empleado <|-- DesarrolladorSenior
+Empleado <|-- ProjectManager
+
+ProyectoSoftware "1" -- "1" ProjectManager : lidera / supervisa
+ProyectoSoftware "1" o-- "0..*" Empleado : equipo asignado
+ProyectoSoftware "1" *-- "0..*" Tarea : compuesto
+Tarea "0..*" --> "0..1" Empleado : responsable
+DesarrolladorJunior "0..*" --> "0..1" DesarrolladorSenior : tutor
+Tarea --> EstadoTarea
+Main ..> ProyectoSoftware : usa
+Main ..> Empleado : usa
+
+note right of DesarrolladorJunior
+  Solo 1 proyecto a la vez.
+  Si ya tiene uno, agregarEmpleado()
+  bloquea la operación y muestra
+  [ALERTA SISTEMA].
+end note
+
+note bottom of DesarrolladorSenior
+  Senior y ProjectManager:
+  asignación MÚLTIPLE.
+  Senior: coste = horas * (tarifa + plus).
+end note
+@enduml
